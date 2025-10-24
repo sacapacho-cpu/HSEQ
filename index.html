@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folleto Interactivo - Normas ISO HSEQ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e0e0e0;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 20px;
+            background: none;
+            border: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-button:hover {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .tab-button.active {
+            color: #667eea;
+            background: white;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px 30px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .iso-section {
+            margin-bottom: 30px;
+        }
+
+        .iso-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .iso-header h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .iso-header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .info-card p, .info-card ul {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .info-card ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .info-card li {
+            margin-bottom: 8px;
+        }
+
+        .accordion {
+            margin-bottom: 15px;
+        }
+
+        .accordion-header {
+            background: #667eea;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-header:hover {
+            background: #5568d3;
+        }
+
+        .accordion-header::after {
+            content: '+';
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active::after {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .accordion-content.active {
+            max-height: 1000px;
+            padding: 20px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .benefit-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .benefit-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .benefit-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .benefit-card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .cta-section h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header p {
+                font-size: 1em;
+            }
+
+            .tab-button {
+                font-size: 0.9em;
+                padding: 15px 10px;
+            }
+
+            .tab-content {
+                padding: 20px 15px;
+            }
+
+            .iso-header h2 {
+                font-size: 1.5em;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏆 Normas ISO para HSEQ</h1>
+            <p>Sistema de Gestión Integral de Calidad, Seguridad, Salud y Medio Ambiente</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'iso45001')">ISO 45001</button>
+            <button class="tab-button" onclick="openTab(event, 'iso14001')">ISO 14001</button>
+            <button class="tab-button" onclick="openTab(event, 'comparacion')">Comparación</button>
+        </div>
+
+        <div id="iso45001" class="tab-content active">
+            <div class="iso-section">
+                <div class="iso-header">
+                    <h2>ISO 45001:2018</h2>
+                    <p class="subtitle">Sistema de Gestión de la Seguridad y Salud en el Trabajo</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>📋 ¿Qué es ISO 45001?</h3>
+                    <p>
+                        ISO 45001 es la primera norma internacional que establece los requisitos para un sistema de gestión 
+                        de seguridad y salud en el trabajo (SST). Publicada en marzo de 2018, reemplaza al estándar OHSAS 18001 
+                        y proporciona un marco para mejorar la seguridad, reducir riesgos laborales y crear mejores condiciones 
+                        de trabajo en todo el mundo.
+                    </p>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Objetivos Principales
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li><strong>Prevención de lesiones y enfermedades:</strong> Eliminar peligros y minimizar riesgos de SST</li>
+                            <li><strong>Mejora continua:</strong> Mejorar proactivamente el desempeño en SST</li>
+                            <li><strong>Cumplimiento legal:</strong> Asegurar el cumplimiento de requisitos legales y otros</li>
+                            <li><strong>Participación activa:</strong> Involucrar a trabajadores en la toma de decisiones de SST</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Estructura de Alto Nivel
+                    </div>
+                    <div class="accordion-content">
+                        <p>La norma sigue la estructura de alto nivel de ISO, facilitando su integración con otras normas:</p>
+                        <ul>
+                            <li><strong>Contexto de la organización:</strong> Comprensión del entorno y necesidades de las partes interesadas</li>
+                            <li><strong>Liderazgo:</strong> Compromiso de la alta dirección y política de SST</li>
+                            <li><strong>Planificación:</strong> Identificación de riesgos y oportunidades</li>
+                            <li><strong>Apoyo:</strong> Recursos, competencia, comunicación y documentación</li>
+                            <li><strong>Operación:</strong> Planificación y control operacional</li>
+                            <li><strong>Evaluación del desempeño:</strong> Seguimiento, medición y auditorías</li>
+                            <li><strong>Mejora:</strong> No conformidades y mejora continua</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Requisitos Clave
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Identificación de peligros y evaluación de riesgos de SST</li>
+                            <li>Consulta y participación de los trabajadores</li>
+                            <li>Establecimiento de objetivos de SST y planificación para alcanzarlos</li>
+                            <li>Control de contratistas y terceros</li>
+                            <li>Preparación y respuesta ante emergencias</li>
+                            <li>Investigación de incidentes y acciones correctivas</li>
+                            <li>Auditorías internas del sistema de gestión</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🛡️</div>
+                        <h4>Reducción de Riesgos</h4>
+                        <p>Disminución de accidentes y enfermedades laborales</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📈</div>
+                        <h4>Productividad</h4>
+                        <p>Mejora del rendimiento operativo y eficiencia</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">⚖️</div>
+                        <h4>Cumplimiento Legal</h4>
+                        <p>Asegura el cumplimiento de la legislación aplicable</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💼</div>
+                        <h4>Reputación</h4>
+                        <p>Mejora la imagen corporativa y confianza del cliente</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="iso14001" class="tab-content">
+            <div class="iso-section">
+                <div class="iso-header">
+                    <h2>ISO 14001:2015</h2>
+                    <p class="subtitle">Sistema de Gestión Ambiental</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🌍 ¿Qué es ISO 14001?</h3>
+                    <p>
+                        ISO 14001 es la norma internacional más reconocida para sistemas de gestión ambiental (SGA). 
+                        Publicada por primera vez en 1996 y actualizada en 2015, proporciona un marco que las organizaciones 
+                        pueden seguir para establecer un sistema de gestión ambiental efectivo. Ayuda a las empresas a 
+                        mejorar su desempeño ambiental mediante el uso más eficiente de los recursos y la reducción de residuos.
+                    </p>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Objetivos Principales
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li><strong>Protección ambiental:</strong> Prevenir la contaminación y proteger el medio ambiente</li>
+                            <li><strong>Mejora continua:</strong> Mejorar el desempeño ambiental de manera sostenible</li>
+                            <li><strong>Cumplimiento legal:</strong> Asegurar el cumplimiento de obligaciones legales ambientales</li>
+                            <li><strong>Sostenibilidad:</strong> Contribuir al desarrollo sostenible y la economía circular</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Estructura de Alto Nivel
+                    </div>
+                    <div class="accordion-content">
+                        <p>Al igual que ISO 45001, ISO 14001 sigue la estructura de alto nivel de ISO:</p>
+                        <ul>
+                            <li><strong>Contexto de la organización:</strong> Comprensión del entorno y expectativas ambientales</li>
+                            <li><strong>Liderazgo:</strong> Compromiso de la dirección y política ambiental</li>
+                            <li><strong>Planificación:</strong> Identificación de aspectos ambientales y requisitos legales</li>
+                            <li><strong>Apoyo:</strong> Recursos, competencia y sensibilización ambiental</li>
+                            <li><strong>Operación:</strong> Control operacional de procesos con impacto ambiental</li>
+                            <li><strong>Evaluación del desempeño:</strong> Monitoreo, medición y evaluación ambiental</li>
+                            <li><strong>Mejora:</strong> Acciones correctivas y mejora continua del SGA</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        Requisitos Clave
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Identificación de aspectos ambientales significativos</li>
+                            <li>Determinación de requisitos legales y otros requisitos</li>
+                            <li>Establecimiento de objetivos ambientales y planificación</li>
+                            <li>Control de procesos, productos y servicios</li>
+                            <li>Preparación y respuesta ante emergencias ambientales</li>
+                            <li>Seguimiento y medición del desempeño ambiental</li>
+                            <li>Evaluación del cumplimiento legal</li>
+                            <li>Auditorías internas del SGA</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🌱</div>
+                        <h4>Sostenibilidad</h4>
+                        <p>Reducción del impacto ambiental y huella de carbono</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💰</div>
+                        <h4>Ahorro de Costos</h4>
+                        <p>Uso eficiente de recursos y reducción de residuos</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">✅</div>
+                        <h4>Cumplimiento</h4>
+                        <p>Garantiza el cumplimiento de la legislación ambiental</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🏅</div>
+                        <h4>Ventaja Competitiva</h4>
+                        <p>Diferenciación en el mercado y acceso a nuevos clientes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="comparacion" class="tab-content">
+            <div class="iso-section">
+                <div class="iso-header">
+                    <h2>⚖️ Comparación y Sinergia</h2>
+                    <p class="subtitle">Integración de ISO 45001 e ISO 14001</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🔗 Complementariedad</h3>
+                    <p>
+                        Ambas normas comparten la estructura de alto nivel (HLS - High Level Structure), lo que facilita 
+                        su integración en un sistema de gestión integrado. Juntas, proporcionan un enfoque holístico 
+                        para la gestión de HSEQ (Health, Safety, Environment and Quality).
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🎯 Similitudes</h3>
+                    <ul>
+                        <li>Estructura de alto nivel común (10 cláusulas)</li>
+                        <li>Enfoque basado en riesgos y oportunidades</li>
+                        <li>Ciclo PDCA (Planificar-Hacer-Verificar-Actuar)</li>
+                        <li>Compromiso de la alta dirección</li>
+                        <li>Participación y consulta de las partes interesadas</li>
+                        <li>Mejora continua del sistema de gestión</li>
+                        <li>Auditorías internas y revisión por la dirección</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>🔄 Diferencias Clave</h3>
+                    <ul>
+                        <li><strong>Enfoque:</strong> ISO 45001 se centra en la seguridad y salud de los trabajadores, mientras que ISO 14001 se enfoca en el impacto ambiental de las operaciones</li>
+                        <li><strong>Alcance:</strong> ISO 45001 cubre riesgos laborales internos; ISO 14001 abarca impactos ambientales internos y externos</li>
+                        <li><strong>Partes interesadas:</strong> ISO 45001 prioriza a los trabajadores; ISO 14001 considera la comunidad y el ecosistema</li>
+                        <li><strong>Cumplimiento:</strong> ISO 45001 se basa en legislación laboral; ISO 14001 en legislación ambiental</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>✨ Beneficios de la Integración</h3>
+                    <ul>
+                        <li>Reducción de duplicación de esfuerzos y documentación</li>
+                        <li>Optimización de recursos y procesos</li>
+                        <li>Mayor coherencia en la gestión organizacional</li>
+                        <li>Simplificación de auditorías (internas y externas)</li>
+                        <li>Cultura organizacional más fuerte en gestión integral</li>
+                        <li>Mejor cumplimiento de requisitos legales y normativos</li>
+                        <li>Mejora de la reputación corporativa</li>
+                    </ul>
+                </div>
+
+                <div class="cta-section">
+                    <h3>¿Listo para implementar?</h3>
+                    <p style="margin-bottom: 20px;">
+                        La implementación de ISO 45001 e ISO 14001 de forma integrada es una decisión estratégica 
+                        que puede transformar tu organización.
+                    </p>
+                    <button class="cta-button" onclick="alert('Para más información, contacta a tu consultor de sistemas de gestión HSEQ.')">
+                        Contáctanos
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Sistema de Gestión HSEQ | Normas ISO 45001 & ISO 14001</p>
+        </footer>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            // Hide all tab contents
+            var tabContents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+
+            // Remove active class from all tab buttons
+            var tabButtons = document.getElementsByClassName("tab-button");
+            for (var i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+
+            // Show the selected tab content and mark button as active
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function toggleAccordion(element) {
+            element.classList.toggle("active");
+            var content = element.nextElementSibling;
+            content.classList.toggle("active");
+        }
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize: Open all accordions on page load for better visibility
+        window.addEventListener('load', function() {
+            console.log('Folleto Interactivo ISO cargado correctamente');
+        });
+    </script>
+</body>
+</html>
